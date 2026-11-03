@@ -1,0 +1,95 @@
+import type { INodePropertyOptions } from 'n8n-workflow';
+
+// Fournisseurs relayés par le proxy RGPD Mask (voir proxy/app/main.py). `main` : visible sans
+// déplier « Other providers » dans le credential, et liste de modèles proposée dans le nœud.
+export const providers = [
+	{ value: 'openai', name: 'OpenAI (GPT)', main: true },
+	{ value: 'anthropic', name: 'Anthropic (Claude)', main: true },
+	{ value: 'mistral', name: 'Mistral', main: true },
+	{ value: 'gemini', name: 'Google (Gemini)', main: true },
+	{ value: 'deepseek', name: 'DeepSeek', main: false },
+	{ value: 'xai', name: 'xAI (Grok)', main: false },
+	{ value: 'perplexity', name: 'Perplexity', main: false },
+	{ value: 'groq', name: 'Groq', main: false },
+	{ value: 'cohere', name: 'Cohere', main: false },
+	{ value: 'together', name: 'Together AI', main: false },
+	{ value: 'fireworks', name: 'Fireworks AI', main: false },
+	{ value: 'cerebras', name: 'Cerebras', main: false },
+	{ value: 'openrouter', name: 'OpenRouter', main: false },
+	{ value: 'huggingface', name: 'Hugging Face', main: false },
+	{ value: 'scaleway', name: 'Scaleway', main: false },
+	{ value: 'ovhcloud', name: 'OVHcloud', main: false },
+];
+
+// ponytail: modèles de texte figés (relevés le 03/11/2026, comme l'app Make), saisie libre pour
+// les autres fournisseurs ; un loadOptions sur /v1/models si la mise à jour devient pénible.
+export const models: Record<string, INodePropertyOptions[]> = {
+	openai: [
+		{ name: 'GPT-6 Luna', value: 'gpt-6-luna', description: 'Rapide, économique' },
+		{ name: 'GPT-6.1 Terra', value: 'gpt-6.1-terra', description: 'Rapide, rédaction soignée' },
+		{ name: 'GPT-6.1 Sol', value: 'gpt-6.1-sol', description: "Proche d'Astra, moins cher" },
+		{ name: 'GPT-6 Astra', value: 'gpt-6-astra', description: 'Le plus performant' },
+		{ name: 'GPT-6 Sol', value: 'gpt-6-sol', description: 'Code et agents' },
+		{ name: 'GPT-5.6 Sol', value: 'gpt-5.6-sol' },
+		{ name: 'GPT-5.6 Terra', value: 'gpt-5.6-terra' },
+		{ name: 'GPT-5.6 Luna', value: 'gpt-5.6-luna' },
+		{ name: 'GPT-5.5', value: 'gpt-5.5' },
+		{ name: 'GPT-5.5 Pro', value: 'gpt-5.5-pro' },
+		{ name: 'GPT-5.4', value: 'gpt-5.4' },
+		{ name: 'GPT-5.4 Pro', value: 'gpt-5.4-pro' },
+		{ name: 'GPT-5.4 Mini', value: 'gpt-5.4-mini' },
+		{ name: 'GPT-5.4 Nano', value: 'gpt-5.4-nano' },
+		{ name: 'GPT-5.2', value: 'gpt-5.2' },
+		{ name: 'GPT-5.2 Pro', value: 'gpt-5.2-pro' },
+		{ name: 'GPT-5.1', value: 'gpt-5.1' },
+		{ name: 'GPT-5', value: 'gpt-5' },
+		{ name: 'GPT-5 Mini', value: 'gpt-5-mini' },
+		{ name: 'GPT-5 Nano', value: 'gpt-5-nano' },
+		{ name: 'GPT-4.1', value: 'gpt-4.1' },
+		{ name: 'GPT-4.1 Mini', value: 'gpt-4.1-mini' },
+		{ name: 'GPT-4.1 Nano', value: 'gpt-4.1-nano' },
+		{ name: 'GPT-4o', value: 'gpt-4o' },
+		{ name: 'GPT-4o Mini', value: 'gpt-4o-mini' },
+		{ name: 'O3', value: 'o3' },
+		{ name: 'o4-mini', value: 'o4-mini' },
+	],
+	anthropic: [
+		{ name: 'Claude Sonnet 5.5', value: 'claude-sonnet-5-5', description: 'Équilibré' },
+		{ name: 'Claude Fable 5.1', value: 'claude-fable-5-1', description: 'Le plus performant' },
+		{
+			name: 'Claude Opus 5.5',
+			value: 'claude-opus-5-5',
+			description: 'Tâches longues, rédaction experte',
+		},
+		{ name: 'Claude Haiku 5.5', value: 'claude-haiku-5-5', description: 'Rapide, économique' },
+	],
+	mistral: [
+		{ name: 'Mistral Small', value: 'mistral-small-latest', description: 'Rapide, économique' },
+		{ name: 'Mistral Medium', value: 'mistral-medium-latest', description: 'Équilibré' },
+		{ name: 'Mistral Large', value: 'mistral-large-latest', description: 'Le plus performant' },
+		{ name: 'Magistral Medium', value: 'magistral-medium-latest', description: 'Raisonnement' },
+		{
+			name: 'Magistral Small',
+			value: 'magistral-small-latest',
+			description: 'Raisonnement, économique',
+		},
+		{ name: 'Ministral 14B', value: 'ministral-14b-latest' },
+		{ name: 'Ministral 8B', value: 'ministral-8b-latest' },
+		{ name: 'Ministral 3B', value: 'ministral-3b-latest', description: 'Le plus léger' },
+		{ name: 'Devstral', value: 'devstral-latest', description: 'Code' },
+		{ name: 'Codestral', value: 'codestral-latest', description: 'Code' },
+	],
+	gemini: [
+		{ name: 'Gemini 3.6 Flash', value: 'gemini-3.6-flash', description: 'Équilibré' },
+		{ name: 'Gemini 3.8 Flash', value: 'gemini-3.8-flash', description: 'Le plus performant' },
+		{
+			name: 'Gemini 3.5 Flash-Lite',
+			value: 'gemini-3.5-flash-lite',
+			description: 'Rapide, économique',
+		},
+		{ name: 'Gemini 3.1 Pro', value: 'gemini-3.1-pro-preview', description: 'Préversion' },
+		{ name: 'Gemini 3.1 Flash-Lite', value: 'gemini-3.1-flash-lite' },
+		{ name: 'Gemini 3 Flash', value: 'gemini-3-flash-preview', description: 'Préversion' },
+		{ name: 'Gemini 2.5 Flash', value: 'gemini-2.5-flash' },
+	],
+};

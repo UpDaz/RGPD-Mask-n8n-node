@@ -1,0 +1,28 @@
+# Instance n8n locale (Community Edition) avec le nœud RGPD Mask chargé depuis dist/.
+#   npm run build && docker compose up -d     → http://localhost:5678
+#   après chaque modification : npm run build && docker compose restart n8n
+services:
+  n8n:
+    image: n8nio/n8n:2.46.4
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      # Charge les *.node.js et *.credentials.js de dist/ comme des nœuds personnalisés.
+      N8N_CUSTOM_EXTENSIONS: /opt/n8n-nodes-rgpd-mask
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./dist:/opt/n8n-nodes-rgpd-mask:ro
+    networks:
+      # Le proxy local y répond sous le nom rgpd-proxy : dans le credential,
+      # Service URL = http://rgpd-proxy:8000.
+      - rgpd-prompt
+
+volumes:
+  n8n_data:
+
+networks:
+  # Créé par le Compose du site (website/compose.yaml) : le démarrer en premier.
+  rgpd-prompt:
+    external: true

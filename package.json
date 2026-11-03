@@ -1,0 +1,57 @@
+{
+	"name": "n8n-nodes-rgpd-mask",
+	"version": "0.1.0",
+	"description": "Masque les données personnelles de vos prompts avant leur envoi à OpenAI, Anthropic, Mistral, Gemini ou un autre fournisseur d'IA, puis les remet en place dans la réponse.",
+	"license": "MIT",
+	"homepage": "https://rgpd-mask.fr/documentation/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"rgpd",
+		"gdpr",
+		"pii",
+		"anonymization",
+		"openai",
+		"anthropic",
+		"mistral"
+	],
+	"author": {
+		"name": "RGPD Mask",
+		"email": "matthieu@updaz.fr"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/UpDaz/RGPD-Mask-n8n-node.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/RgpdMaskApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/RgpdMask/RgpdMask.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.55.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
