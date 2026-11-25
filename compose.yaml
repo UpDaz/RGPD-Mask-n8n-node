@@ -1,9 +1,13 @@
 # Instance n8n locale (Community Edition) avec le nœud RGPD Mask chargé depuis dist/.
 #   npm run build && docker compose up -d     → http://localhost:5678
 #   après chaque modification : npm run build && docker compose restart n8n
+# Nom du projet dans OrbStack / docker compose ls.
+name: rgpd-mask-n8n
+
 services:
   n8n:
     image: n8nio/n8n:2.46.4
+    restart: unless-stopped
     ports:
       - "127.0.0.1:5678:5678"
     environment:
@@ -17,12 +21,13 @@ services:
     networks:
       # Le proxy local y répond sous le nom rgpd-proxy : dans le credential,
       # Service URL = http://rgpd-proxy:8000.
-      - rgpd-prompt
+      - rgpd-mask
 
 volumes:
   n8n_data:
+    name: rgpd-mask_n8n_data
 
 networks:
   # Créé par le Compose du site (website/compose.yaml) : le démarrer en premier.
-  rgpd-prompt:
+  rgpd-mask:
     external: true

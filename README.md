@@ -16,7 +16,7 @@ Guide complet : https://rgpd-mask.fr/documentation/n8n
 
 ## Développement
 
-Instance n8n locale (Community Edition) avec le nœud chargé depuis `dist/`. Le Compose du site (`website/`) et le proxy doivent tourner : n8n rejoint le réseau `rgpd-prompt` et joint le proxy à l'adresse `http://rgpd-proxy:8000`, à saisir dans le champ **Service URL** du credential.
+Instance n8n locale (Community Edition) avec le nœud chargé depuis `dist/`. Le Compose du site (`website/`) et le proxy doivent tourner : n8n rejoint le réseau `rgpd-mask` et joint le proxy à l'adresse `http://rgpd-proxy:8000`, à saisir dans le champ **Service URL** du credential.
 
 ```sh
 npm install
