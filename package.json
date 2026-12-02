@@ -1,22 +1,22 @@
 {
 	"name": "n8n-nodes-rgpd-mask",
 	"version": "0.1.0",
-	"description": "Masque les données personnelles de vos prompts avant leur envoi à OpenAI, Anthropic, Mistral, Gemini ou un autre fournisseur d'IA, puis les remet en place dans la réponse.",
+	"description": "n8n node that masks the personal data in your prompts before they reach OpenAI, Anthropic, Mistral, Gemini or another AI provider, then restores it in the response.",
 	"license": "MIT",
-	"homepage": "https://rgpd-mask.fr/documentation/n8n",
+	"homepage": "https://www.rgpd-mask.fr",
 	"keywords": [
 		"n8n-community-node-package",
 		"rgpd",
 		"gdpr",
 		"pii",
-		"anonymization",
+		"pseudonymization",
 		"openai",
 		"anthropic",
 		"mistral"
 	],
 	"author": {
 		"name": "RGPD Mask",
-		"email": "matthieu@updaz.fr"
+		"email": "contact@rgpd-mask.fr"
 	},
 	"repository": {
 		"type": "git",
@@ -32,7 +32,8 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,

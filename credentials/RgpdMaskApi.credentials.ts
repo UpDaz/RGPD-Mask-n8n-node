@@ -13,7 +13,7 @@ const providerKeys: INodeProperties[] = providers.map((provider) => ({
 	type: 'string',
 	typeOptions: { password: true },
 	default: '',
-	description: `Facultatif, seulement si vous utilisez ${provider.name}. Votre clé habituelle, transmise au fournisseur à chaque requête, jamais conservée par RGPD Mask.`,
+	description: `Only needed if you use ${provider.name}. Your usual key, passed on to the provider with each request and never stored by RGPD Mask.`,
 	...(provider.main ? {} : { displayOptions: { show: { otherProviders: [true] } } }),
 }));
 
@@ -24,7 +24,7 @@ export class RgpdMaskApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/rgpd-mask.svg', dark: 'file:../icons/rgpd-mask.dark.svg' };
 
-	documentationUrl = 'https://rgpd-mask.fr/documentation/n8n';
+	documentationUrl = 'https://github.com/UpDaz/RGPD-Mask-n8n-node#readme';
 
 	properties: INodeProperties[] = [
 		{
@@ -35,7 +35,7 @@ export class RgpdMaskApi implements ICredentialType {
 			required: true,
 			default: '',
 			placeholder: 'rgpd_...',
-			description: 'Créée dans votre tableau de bord RGPD Mask, elle commence par rgpd_',
+			description: 'Created in your RGPD Mask dashboard, it starts with rgpd_',
 		},
 		...providerKeys.filter((key) => !key.displayOptions),
 		{
@@ -52,11 +52,11 @@ export class RgpdMaskApi implements ICredentialType {
 			name: 'baseUrl',
 			type: 'string',
 			default: 'https://api.rgpd-mask.fr',
-			description: 'Laissez la valeur par défaut, sauf indication de notre support',
+			description: 'Keep the default value unless our support team tells you otherwise',
 		},
 	];
 
-	// La clé RGPD Mask part sur chaque requête ; la clé du fournisseur est ajoutée par le nœud.
+	// The RGPD Mask key is sent with each request; the node adds the provider key.
 	authenticate: IAuthenticateGeneric = {
 		type: 'generic',
 		properties: {
@@ -66,7 +66,7 @@ export class RgpdMaskApi implements ICredentialType {
 		},
 	};
 
-	// Vérifie la clé RGPD Mask sans rien envoyer au fournisseur d'IA.
+	// Checks the RGPD Mask key without sending anything to the AI provider.
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: '={{$credentials.baseUrl}}',

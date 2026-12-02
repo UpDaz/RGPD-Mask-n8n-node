@@ -4,7 +4,7 @@
 	"codexVersion": "1.0",
 	"categories": ["Utility"],
 	"resources": {
-		"credentialDocumentation": [{ "url": "https://rgpd-mask.fr/documentation/n8n" }],
-		"primaryDocumentation": [{ "url": "https://rgpd-mask.fr/documentation/n8n" }]
+		"credentialDocumentation": [{ "url": "https://github.com/UpDaz/RGPD-Mask-n8n-node#readme" }],
+		"primaryDocumentation": [{ "url": "https://github.com/UpDaz/RGPD-Mask-n8n-node#readme" }]
 	}
 }

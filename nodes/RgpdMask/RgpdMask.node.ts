@@ -21,7 +21,7 @@ const listedModel = (provider: string, defaultModel: string): INodeProperties =>
 	options: models[provider],
 	default: defaultModel,
 	description:
-		'Tous les modèles de texte actuels du fournisseur. Pour une version datée ou plus récente, passez en Expression et saisissez son identifiant.',
+		'All current text models of the provider. For a dated or newer version, switch to Expression and enter its ID.',
 	displayOptions: { show: { provider: [provider] } },
 });
 
@@ -36,7 +36,7 @@ const modelFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: "L'identifiant du modèle, tel qu'indiqué dans la documentation du fournisseur",
+		description: "The model ID, as listed in the provider's documentation",
 		displayOptions: {
 			show: {
 				provider: providers.map((p) => p.value).filter((p) => !listedProviders.includes(p)),
@@ -54,7 +54,7 @@ export class RgpdMask implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["provider"] + ": " + $parameter["model"]}}',
 		description:
-			"Envoie un message à OpenAI, Anthropic, Mistral, Gemini ou un autre fournisseur d'IA en masquant ses données personnelles, puis les remet en place dans la réponse",
+			'Send a message to OpenAI, Anthropic, Mistral, Gemini or another AI provider with its personal data masked, then restore that data in the response',
 		defaults: { name: 'RGPD Mask' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -71,7 +71,7 @@ export class RgpdMask implements INodeType {
 						name: 'Generate a Response',
 						value: 'generateResponse',
 						action: 'Generate a response',
-						description: "Envoie un message au modèle d'IA et renvoie sa réponse",
+						description: 'Send a message to the AI model and return its response',
 					},
 				],
 				default: 'generateResponse',
@@ -83,7 +83,7 @@ export class RgpdMask implements INodeType {
 				options: providers.map(({ name, value }) => ({ name, value })),
 				default: 'openai',
 				description:
-					"Le fournisseur d'IA appelé. Sa clé API doit être renseignée dans le credential.",
+					'The AI provider to call. Its API key must be set in the credential.',
 			},
 			...modelFields,
 			{
@@ -93,7 +93,7 @@ export class RgpdMask implements INodeType {
 				typeOptions: { rows: 4 },
 				default: '',
 				description:
-					'Facultatif. La consigne générale donnée au modèle : son rôle, le ton, le format attendu.',
+					"The general instructions given to the model: its role, tone and expected format",
 			},
 			{
 				displayName: 'Message',
@@ -103,7 +103,7 @@ export class RgpdMask implements INodeType {
 				required: true,
 				default: '',
 				description:
-					'Le texte envoyé au modèle. Ses données personnelles sont masquées avant l’envoi, puis remises en place dans la réponse.',
+					'The text sent to the model. Its personal data is masked before sending, then restored in the response.',
 			},
 			{
 				displayName: 'Options',
@@ -119,7 +119,7 @@ export class RgpdMask implements INodeType {
 						typeOptions: { minValue: 1 },
 						default: 1024,
 						description:
-							'Longueur maximale de la réponse, en tokens (environ ¾ de mot). Chez OpenAI, les modèles de raisonnement y comptent aussi leur réflexion : prévoyez large.',
+							'Maximum length of the response, in tokens (about ¾ of a word). Reasoning models also count their reasoning, so allow plenty.',
 					},
 					{
 						displayName: 'Temperature',
@@ -128,7 +128,7 @@ export class RgpdMask implements INodeType {
 						typeOptions: { minValue: 0, maxValue: 2, numberPrecision: 1 },
 						default: 1,
 						description:
-							'De 0 (réponses stables, IDéal pour classer ou extraire) à 1 ou plus (réponses plus variées)',
+							'From 0 (consistent answers, best for classifying or extracting) to 1 or more (more varied answers)',
 					},
 				],
 			},
@@ -157,7 +157,7 @@ export class RgpdMask implements INodeType {
 					const label = providers.find((p) => p.value === provider)?.name ?? provider;
 					throw new NodeOperationError(
 						this.getNode(),
-						`Renseignez la clé API ${label} dans le credential RGPD Mask`,
+						`Add the ${label} API key to the RGPD Mask credential`,
 						{ itemIndex },
 					);
 				}
@@ -184,7 +184,7 @@ export class RgpdMask implements INodeType {
 								body: {
 									model,
 									temperature: options.temperature,
-									// OpenAI refuse max_tokens sur ses modèles de raisonnement ; les autres ne connaissent que max_tokens.
+									// OpenAI rejects max_tokens on its reasoning models; the others only know max_tokens.
 									[provider === 'openai' ? 'max_completion_tokens' : 'max_tokens']:
 										options.maxTokens,
 									messages: [
@@ -218,7 +218,7 @@ export class RgpdMask implements INodeType {
 	}
 }
 
-// Même sortie quel que soit le format du fournisseur, comme le module Make « Generate a response ».
+// Same output whatever the provider's format.
 function toResult(provider: string, body: IDataObject): IDataObject {
 	if (provider === 'anthropic') {
 		const content = (body.content ?? []) as Array<{ type: string; text?: string }>;
