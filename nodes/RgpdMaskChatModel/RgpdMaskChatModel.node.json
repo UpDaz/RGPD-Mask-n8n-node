@@ -1,8 +1,12 @@
 {
-	"node": "n8n-nodes-rgpd-mask.rgpdMask",
+	"node": "n8n-nodes-rgpd-mask.rgpdMaskChatModel",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Utility"],
+	"categories": ["AI"],
+	"subcategories": {
+		"AI": ["Language Models", "Root Nodes"],
+		"Language Models": ["Chat Models (Recommended)"]
+	},
 	"resources": {
 		"credentialDocumentation": [{ "url": "https://github.com/UpDaz/RGPD-Mask-n8n-node#readme" }],
 		"primaryDocumentation": [{ "url": "https://github.com/UpDaz/RGPD-Mask-n8n-node#readme" }]

@@ -2,58 +2,62 @@
 
 An n8n community node for [RGPD Mask](https://www.rgpd-mask.fr). It masks the personal data in your prompts (names, emails, phone numbers, IBANs…) before they reach OpenAI, Anthropic, Mistral, Gemini or another AI provider, then restores it in the response.
 
-[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Errors](#errors) · [Compatibility](#compatibility) · [Resources](#resources) · [Development](#development)
+[Installation](#installation) · [Setup](#setup) · [Usage](#usage) · [Options](#options) · [Limitations](#limitations) · [Errors](#errors) · [Compatibility](#compatibility) · [Resources](#resources) · [Development](#development)
 
 ## Installation
 
 On a self-hosted n8n instance, open **Settings > Community nodes > Install** and enter `n8n-nodes-rgpd-mask`. See the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
-## Credentials
+## Setup
 
 You need an RGPD Mask account ([free plan available](https://www.rgpd-mask.fr)) and an API key from the AI provider you want to use.
 
-1. Create a key in your RGPD Mask dashboard. It starts with `rgpd_`.
-2. In n8n, create an **RGPD Mask API** credential and paste it into **RGPD Mask Key**.
-3. Add the API key of each provider you use. Turn on **Other Providers** to show the less common ones.
+1. In your RGPD Mask dashboard, create a key dedicated to n8n. It starts with `rgpd_`.
+2. Open its **Clés fournisseur** (provider keys) tab and save the API key of each provider you use. RGPD Mask stores them encrypted, never shows them again, and uses them for the requests of this RGPD Mask key only.
+3. In n8n, create an **RGPD Mask API** credential and paste the RGPD Mask key into **RGPD Mask Key**.
 
-Your provider keys stay in your n8n credential. They are passed on to the provider with each request and never stored by RGPD Mask.
+Anyone holding this RGPD Mask key can spend your credits with the saved providers: keep it for n8n, and revoke it if it leaks. Its provider keys are deleted with it.
 
-## Operations
+## Usage
 
-**Generate a Response**: send a message to an AI model and return its response.
+**RGPD Mask Chat Model** is a chat model sub-node. Connect it to an **AI Agent**, a **Basic LLM Chain** or any node that takes a chat model, in place of OpenAI Chat Model, Anthropic Chat Model, Mistral Cloud Chat Model or Google Gemini Chat Model.
 
 | Field | Description |
 | --- | --- |
 | AI Provider | OpenAI, Anthropic, Mistral, Google Gemini, DeepSeek, xAI, Perplexity, Groq, Cohere, Together AI, Fireworks AI, Cerebras, OpenRouter, Hugging Face, Scaleway or OVHcloud |
-| Model | A model from the list, or a model ID |
-| System Prompt | Optional. General instructions given to the model |
-| Message | The text sent to the model |
-| Options | Optional. Max Tokens and Temperature |
+| Model | The chat models your provider key gives access to, loaded live from the provider |
+| Options | Optional. Only the options the selected provider supports are shown |
 
-The node returns `text`, `model`, `inputTokens`, `outputTokens` and `stopReason`.
+The model receives tags such as `NAME_1` and `EMAIL_1` instead of the real values. In the response, the real values are back in place.
 
-## Usage
+Detection cannot be perfect, especially for rare names or ambiguous words. Add always-masked values in your RGPD Mask dashboard when needed.
 
-To answer a customer email, add the node after your email trigger with this message:
+## Options
 
-```
-Write a reply to this email from {{ $json.from }}: {{ $json.text }}
-```
+| Option | Providers |
+| --- | --- |
+| Maximum Number of Tokens, Timeout, Max Retries | All |
+| Sampling Temperature, Top P | All but Anthropic (recent Claude models reject them) |
+| Frequency Penalty | OpenAI, Mistral, Gemini, Groq, Cohere, Together AI, Fireworks AI, Cerebras, OpenRouter, Hugging Face |
+| Presence Penalty | The same, plus Scaleway |
+| Reasoning Effort | OpenAI, Gemini, DeepSeek, Groq, Cohere, Fireworks AI, Cerebras, Perplexity, OpenRouter, Hugging Face, Scaleway |
+| Response Format (JSON) | All but Anthropic, xAI and OVHcloud |
 
-The model receives tags such as `NAME_1` and `EMAIL_1` instead of the real values. In `text`, the real values are back in place.
+Support was checked in each provider's documentation. Some models still reject an option (for example, reasoning effort on a model that does not reason): the provider then returns a `400` error.
 
-Detection cannot be perfect, especially for rare names or ambiguous words. Add always-masked values in your RGPD Mask dashboard when needed. Do not put personal data outside the message and the system prompt.
+## Limitations
 
-The node can also be used as a tool by an AI Agent.
+- Anthropic is reached through its [OpenAI SDK compatibility layer](https://docs.claude.com/en/api/openai-sdk): prompt caching, extended thinking output and other Anthropic-only features are not available.
+- Streaming is simulated: RGPD Mask restores the whole response before sending it, so it arrives at once.
 
 ## Errors
 
 | Error | Cause |
 | --- | --- |
-| `Add the … API key to the RGPD Mask credential` | The key of the selected provider is missing |
+| `401 missing_provider_key` | No key saved for the selected provider in the **Clés fournisseur** tab. The model list stays empty too |
 | `401` | Invalid RGPD Mask key or provider key. The message says which one |
+| `400` | Option rejected by the model |
 | `402` | Inactive subscription |
-| `404` | Unknown model ID |
 | `413` | Request larger than your plan allows |
 | `429` | Rate limit or monthly quota reached |
 
@@ -76,7 +80,7 @@ npm run build && docker compose up -d        # http://localhost:5678
 npm run build && docker compose restart n8n  # after each change
 ```
 
-Pushing a version tag (for example `0.1.0`) runs `.github/workflows/publish.yml`, which publishes the package to npm with provenance.
+Pushing a version tag (for example `0.2.0`) runs `.github/workflows/publish.yml`, which publishes the package to npm with provenance.
 
 ## License
 

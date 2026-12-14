@@ -5,17 +5,6 @@ import type {
 	ICredentialType,
 	INodeProperties,
 } from 'n8n-workflow';
-import { providers } from '../nodes/RgpdMask/providers';
-
-const providerKeys: INodeProperties[] = providers.map((provider) => ({
-	displayName: `${provider.name} API Key`,
-	name: `${provider.value}Key`,
-	type: 'string',
-	typeOptions: { password: true },
-	default: '',
-	description: `Only needed if you use ${provider.name}. Your usual key, passed on to the provider with each request and never stored by RGPD Mask.`,
-	...(provider.main ? {} : { displayOptions: { show: { otherProviders: [true] } } }),
-}));
 
 export class RgpdMaskApi implements ICredentialType {
 	name = 'rgpdMaskApi';
@@ -35,18 +24,9 @@ export class RgpdMaskApi implements ICredentialType {
 			required: true,
 			default: '',
 			placeholder: 'rgpd_...',
-			description: 'Created in your RGPD Mask dashboard, it starts with rgpd_',
-		},
-		...providerKeys.filter((key) => !key.displayOptions),
-		{
-			displayName: 'Other Providers',
-			name: 'otherProviders',
-			type: 'boolean',
-			default: false,
 			description:
-				'Whether to show the API keys of less common providers (DeepSeek, Groq, OpenRouter…)',
+				'Created in your RGPD Mask dashboard, it starts with rgpd_. Save your AI provider keys in the "Clés fournisseur" tab of this key.',
 		},
-		...providerKeys.filter((key) => key.displayOptions),
 		{
 			displayName: 'Service URL',
 			name: 'baseUrl',
@@ -56,7 +36,6 @@ export class RgpdMaskApi implements ICredentialType {
 		},
 	];
 
-	// The RGPD Mask key is sent with each request; the node adds the provider key.
 	authenticate: IAuthenticateGeneric = {
 		type: 'generic',
 		properties: {

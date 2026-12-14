@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-rgpd-mask",
-  "version": "0.1.0",
-  "description": "n8n node that masks the personal data in your prompts before they reach OpenAI, Anthropic, Mistral, Gemini or another AI provider, then restores it in the response.",
+  "version": "0.2.0",
+  "description": "n8n chat model node that masks the personal data in your prompts before they reach OpenAI, Anthropic, Mistral, Gemini or another AI provider, then restores it in the response.",
   "license": "MIT",
   "homepage": "https://www.rgpd-mask.fr",
   "keywords": [
@@ -37,12 +37,13 @@
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "aiNodeSdkVersion": 1,
     "strict": true,
     "credentials": [
       "dist/credentials/RgpdMaskApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/RgpdMask/RgpdMask.node.js"
+      "dist/nodes/RgpdMaskChatModel/RgpdMaskChatModel.node.js"
     ]
   },
   "devDependencies": {
@@ -53,7 +54,8 @@
     "typescript": "5.9.3"
   },
   "peerDependencies": {
-    "n8n-workflow": "*"
+    "n8n-workflow": "*",
+    "@n8n/ai-node-sdk": "*"
   },
   "publishConfig": {
     "access": "public"
