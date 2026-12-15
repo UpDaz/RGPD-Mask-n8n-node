@@ -25,7 +25,7 @@ export class RgpdMaskApi implements ICredentialType {
 			default: '',
 			placeholder: 'rgpd_...',
 			description:
-				'Created in your RGPD Mask dashboard, it starts with rgpd_. Save your AI provider keys in the "Clés fournisseur" tab of this key.',
+				'Created in your RGPD Mask dashboard, it starts with rgpd_. Save your AI provider keys in the "Clés fournisseur" (provider keys) tab of this key.',
 		},
 		{
 			displayName: 'Service URL',

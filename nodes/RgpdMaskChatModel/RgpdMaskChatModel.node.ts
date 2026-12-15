@@ -65,9 +65,10 @@ export class RgpdMaskChatModel implements INodeType {
 				name: 'provider',
 				type: 'options',
 				options: providers,
+				required: true,
 				default: 'openai',
 				description:
-					'Its API key must be saved in the "Clés fournisseur" tab of your RGPD Mask key, in the RGPD Mask dashboard',
+					'Its API key must be saved in the "Clés fournisseur" (provider keys) tab of your RGPD Mask key, in the RGPD Mask dashboard',
 			},
 			{
 				displayName: 'Model Name or ID',

@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-rgpd-mask",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "n8n chat model node that masks the personal data in your prompts before they reach OpenAI, Anthropic, Mistral, Gemini or another AI provider, then restores it in the response.",
   "license": "MIT",
   "homepage": "https://www.rgpd-mask.fr",
